@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { pageCopy } from '@/app/data/pageCopy'
 import { cities, getCityBySlug, getCityState, normalizeCitySlug } from '@/app/data/cities'
 import { generatePageMetadata } from '@/lib/seo'
 
@@ -45,7 +46,7 @@ export async function generateMetadata({ params }: { params: Promise<{ city: str
 
   return generatePageMetadata({
     title: `Painters in ${city.name}, ${st} | Free Quote | JH Painting`,
-    description: `Painters in ${city.name}, ${st} - 5.0★ from 40+ reviews. Licensed, $2M insured. Benjamin Moore & Sherwin-Williams. Free quote: (508) 690-8886`,
+    description: pageCopy(city.slug, 'city')?.meta ?? `Painters in ${city.name}, ${st} - 5.0★ from 40+ reviews. Licensed, $2M insured. Benjamin Moore & Sherwin-Williams. Free quote: (508) 690-8886`,
     path: `/massachusetts/${normalizeCitySlug(city.slug)}`,
     ogImageAlt: `Professional exterior and interior painting services in ${city.name}, ${st} by JH Painting Services`,
     keywords: `painters ${city.name} ${st}, house painters ${city.name}, exterior painting ${city.name}, interior painting ${city.name} ${st}, painting contractor ${city.name}, painters near me ${city.name}, cabinet refinishing ${city.name}`,

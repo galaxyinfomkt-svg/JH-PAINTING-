@@ -1,6 +1,8 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { regionCopy as regionCopyFor } from '@/app/data/pageCopy'
+import PageCopyBlock from '@/app/components/PageCopyBlock'
 import { regions, getRegionBySlug } from '@/app/data/regions'
 import { getCityBySlug, normalizeCitySlug } from '@/app/data/cities'
 import Header from '@/app/components/Header'
@@ -555,6 +557,10 @@ export default async function RegionServicePage({ params }: Props) {
   const baseContent = service.getRegionContent(region.name, region.slug)
   const regionCopy = REGION_SERVICE_COPY[service.slug]?.[region.slug]
   const content = regionCopy ? { ...baseContent, ...regionCopy } : baseContent
+  // Hand-written copy for this region and service (app/data/pageCopy.ts). When
+  // present it replaces the feature list and the process steps, which were the
+  // same text on all 7 regions.
+  const copy = regionCopyFor(region.slug, serviceSlug)
   const otherServices = servicesData.filter(s => s.slug !== serviceSlug)
   const images = serviceImages[serviceSlug] || serviceImages['interior-painting']
 
@@ -597,7 +603,7 @@ export default async function RegionServicePage({ params }: Props) {
                 </h1>
 
                 <p style={{ fontSize: 'clamp(1rem, 2vw, 1.25rem)', color: 'rgba(255,255,255,0.9)', lineHeight: 1.7, marginBottom: '2rem', maxWidth: '640px' }}>
-                  {content.intro}
+                  {copy?.lede ?? content.intro}
                 </p>
 
                 <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginBottom: '2.5rem' }}>
@@ -639,7 +645,7 @@ export default async function RegionServicePage({ params }: Props) {
         </section>
 
         {/* Stats Bar */}
-        <section style={{ background: '#0F172A', padding: '1.5rem 0' }}>
+        <section style={{ background: '#0F172A', padding: '1.5rem 0' }} data-chrome>
           <div className="container">
             <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '3rem', flexWrap: 'wrap' }}>
               {[
@@ -657,7 +663,10 @@ export default async function RegionServicePage({ params }: Props) {
           </div>
         </section>
 
+        {copy && <PageCopyBlock copy={copy} eyebrow={`${service.name} in ${region.name}`} />}
+
         {/* Features */}
+        {!copy && (
         <section className="city-section city-section-white">
           <div className="container">
             <div className="city-section-header">
@@ -676,9 +685,10 @@ export default async function RegionServicePage({ params }: Props) {
             </div>
           </div>
         </section>
+        )}
 
         {/* Showcase Image */}
-        <section className="city-section city-section-dark" style={{ padding: '0' }}>
+        <section className="city-section city-section-dark" style={{ padding: '0' }} data-chrome>
           <div className="city-about-grid" style={{ maxWidth: '100%', gap: '0' }}>
             <div style={{ position: 'relative', minHeight: '400px' }}>
               <Image
@@ -711,7 +721,8 @@ export default async function RegionServicePage({ params }: Props) {
           </div>
         </section>
 
-        {/* Process */}
+        {/* Process - shared steps, shown only until the page has its own copy */}
+        {!copy && (
         <section className="city-section city-section-gray">
           <div className="container">
             <div className="city-section-header">
@@ -735,16 +746,17 @@ export default async function RegionServicePage({ params }: Props) {
             </div>
           </div>
         </section>
+        )}
 
         {/* Owner / About */}
-        <section className="city-section city-section-white">
+        <section className="city-section city-section-white" data-chrome>
           <div className="container">
             <div className="city-about-grid">
               <div className="city-about-image-wrapper">
                 <div className="city-about-image">
                   <Image
                     src="https://storage.googleapis.com/msgsndr/0Def8kzJShLPuKrPk5Jw/media/67796bfa6419fdb816930bc8.webp"
-                    alt={`Jafet Hernandez - Owner of JH Painting serving ${region.name}`}
+                    alt={`Jafet Henrique - Owner of JH Painting serving ${region.name}`}
                     width={600} height={500} loading="lazy"
                     style={{ objectFit: 'cover', width: '100%', height: 'auto' }}
                   />
@@ -757,7 +769,7 @@ export default async function RegionServicePage({ params }: Props) {
               <div className="city-about-content">
                 <span className="city-badge city-badge-red">Meet the Owner</span>
                 <h2>Your {service.name} Expert in {region.name}</h2>
-                <p>Jafet Hernandez founded JH Painting with a simple belief: every homeowner deserves premium quality work and craftsmanship they can trust. Our team brings specialized {service.name.toLowerCase()} expertise to every project across {region.name}, using only premium Benjamin Moore and Sherwin-Williams products.</p>
+                <p>Jafet Henrique founded JH Painting with a simple belief: every homeowner deserves premium quality work and craftsmanship they can trust. Our team brings specialized {service.name.toLowerCase()} expertise to every project across {region.name}, using only premium Benjamin Moore and Sherwin-Williams products.</p>
                 <div className="city-about-features">
                   {[
                     { icon: ShieldIcon, title: 'Licensed & $2M Insured' },
@@ -778,7 +790,7 @@ export default async function RegionServicePage({ params }: Props) {
         </section>
 
         {/* Cities for this service */}
-        <section className="city-section city-section-gray">
+        <section className="city-section city-section-gray" data-chrome>
           <div className="container">
             <div className="city-section-header">
               <span className="city-badge city-badge-red">Service Areas</span>
@@ -805,7 +817,7 @@ export default async function RegionServicePage({ params }: Props) {
         </section>
 
         {/* Other Services */}
-        <section className="city-section city-section-white">
+        <section className="city-section city-section-white" data-chrome>
           <div className="container">
             <div className="city-section-header">
               <span className="city-badge city-badge-blue">More Services</span>
@@ -834,7 +846,7 @@ export default async function RegionServicePage({ params }: Props) {
         </section>
 
         {/* Other Regions */}
-        <section className="city-section city-section-gray" style={{ padding: '4rem 0' }}>
+        <section className="city-section city-section-gray" style={{ padding: '4rem 0' }} data-chrome>
           <div className="container">
             <div className="city-section-header" style={{ marginBottom: '2rem' }}>
               <h2 style={{ fontSize: '1.5rem', fontWeight: 700, color: '#0F172A' }}>Other Service Regions</h2>
@@ -848,7 +860,7 @@ export default async function RegionServicePage({ params }: Props) {
         </section>
 
         {/* CTA */}
-        <section className="city-cta-section">
+        <section className="city-cta-section" data-chrome>
           <div className="city-cta-pattern" />
           <div className="container">
             <div className="city-cta-content">

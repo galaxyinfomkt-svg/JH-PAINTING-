@@ -35,11 +35,11 @@ const MODIFIED = {
   services: '2026-11-25T00:00:00.000Z',
   /** /projects and the photographs behind it. */
   projects: '2026-10-22T00:00:00.000Z',
-  /** City and city+service pages. 'Planning {service} in {city}' block (ACS + 10-year weather + 3 nearest jobs) added 2026-11-25. */
-  cities: '2026-11-25T00:00:00.000Z',
+  /** City and city+service pages. 'Planning {service} in {city}' block (ACS + 10-year weather + 3 nearest jobs) added 2026-11-25. Hand-written copy per page (app/data/copy) replaced the composed blocks 2026-12-07. */
+  cities: '2026-12-07T00:00:00.000Z',
   /** Region hubs and region+service pages, same engine swap. */
-  /** Region-specific copy for commercial, residential, carpentry and power washing added 2026-11-25. */
-  regions: '2026-11-25T00:00:00.000Z',
+  /** Region-specific copy for commercial, residential, carpentry and power washing added 2026-11-25. Hand-written hub and region x service copy 2026-12-07. */
+  regions: '2026-12-07T00:00:00.000Z',
 } as const
 
 export default function sitemap(): MetadataRoute.Sitemap {

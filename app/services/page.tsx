@@ -140,7 +140,7 @@ const services = [
     slug: 'carpentry',
     name: 'Carpentry',
     shortDesc: 'Expert wood repairs & trim',
-    description: 'Professional carpentry services for window frames, door frames, siding, decks, and trim. Quality wood repairs before painting ensure lasting results.',
+    description: 'Rotted sills, door frames, siding boards, deck parts and trim, cut out and replaced before any paint goes on, so the new coat has sound wood under it.',
     icon: HammerIcon,
     features: ['Window Frame Repair', 'Door Frame Repair', 'Siding & Deck Repair', 'Trim & Molding'],
     image: 'https://storage.googleapis.com/msgsndr/0Def8kzJShLPuKrPk5Jw/media/68d2b4b9fd1a287291990c89.jpeg',
@@ -150,7 +150,7 @@ const services = [
     slug: 'power-washing',
     name: 'Power Washing',
     shortDesc: 'Professional pressure cleaning',
-    description: 'Professional power washing services for homes, decks, driveways, patios, and more. Essential preparation for painting and property maintenance.',
+    description: 'Siding, decks, driveways and patios cleaned of mildew, chalk and grime, either as prep for paint and stain or as routine upkeep.',
     icon: DropletsIcon,
     features: ['House Washing', 'Deck Cleaning', 'Driveway Cleaning', 'Pre-Paint Prep'],
     image: 'https://storage.googleapis.com/msgsndr/0Def8kzJShLPuKrPk5Jw/media/696a2ac77b4d1e274d3ac051.webp',
@@ -490,7 +490,7 @@ export default function ServicesPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="service-cta-red">
+      <section className="service-cta-red" data-chrome>
         <div className="container">
           <div className="service-cta-content">
             <h2>Your Home Deserves the Best - Let&apos;s Talk</h2>

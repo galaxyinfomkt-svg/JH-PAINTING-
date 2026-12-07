@@ -121,7 +121,7 @@ export default function Header({ cityName }: HeaderProps = {}) {
   return (
     <>
       {/* Top Bar - Shows city/state on city pages */}
-      <div className={`top-bar ${scrolled ? 'hidden' : ''}`}>
+      <div className={`top-bar ${scrolled ? 'hidden' : ''}`} data-chrome>
         <div className="container">
           <div className="top-bar-content">
             <div className="top-bar-left">

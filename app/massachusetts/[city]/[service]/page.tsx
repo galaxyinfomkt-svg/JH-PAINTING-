@@ -50,6 +50,8 @@ import CityProof from '@/app/components/CityProof'
 import HousingBlock from '@/app/components/HousingBlock'
 import ServicePlan from '@/app/components/ServicePlan'
 import { galleryFor } from '@/app/data/projects'
+import { pageCopy } from '@/app/data/pageCopy'
+import PageCopyBlock from '@/app/components/PageCopyBlock'
 import RelatedCities from '@/app/components/RelatedCities'
 import { BUSINESS, VIDEOS, FORM_IDS, STATS } from '@/lib/constants'
 import LazyHeroForm from '@/app/components/LazyHeroForm'
@@ -302,6 +304,10 @@ export default async function CityServicePage({ params }: Props) {
   // real customer quotes per city - that is the part that decides whether
   // these pages hold their rankings.
   const uniqueServiceContent = city ? composeBody(city, serviceSlug) : null
+  // Hand-written copy for this town and service (app/data/pageCopy.ts). When it
+  // exists it replaces every composed block below, which is what made the 819
+  // pages read as one template.
+  const copy = city ? pageCopy(city.slug, serviceSlug) : undefined
 
   if (!city || !service) {
     notFound()
@@ -313,7 +319,7 @@ export default async function CityServicePage({ params }: Props) {
     serviceSlug,
     citySlug,
     city.county || 'Massachusetts',
-    uniqueServiceContent?.faq ?? []
+    copy ? [] : uniqueServiceContent?.faq ?? []
   )
 
   // Real photos of this trade, this town's jobs first, each labelled with its own
@@ -386,7 +392,7 @@ export default async function CityServicePage({ params }: Props) {
                 </h1>
 
                 <p className="service-hero-desc">
-                  {uniqueServiceContent?.heroIntro || `${service.description} Trusted by ${city.name} homeowners for quality craftsmanship, premium paints, and meticulous attention to detail.`}
+                  {copy?.lede || uniqueServiceContent?.heroIntro || `${service.description} Trusted by ${city.name} homeowners for quality craftsmanship, premium paints, and meticulous attention to detail.`}
                 </p>
 
                 <div className="service-hero-ctas">
@@ -428,7 +434,7 @@ export default async function CityServicePage({ params }: Props) {
         </section>
 
         {/* Google Reviews Bar */}
-        <div className="google-reviews-bar">
+        <div className="google-reviews-bar" data-chrome>
           <div className="container">
             <div className="google-reviews-bar-content">
               <svg className="google-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -456,7 +462,7 @@ export default async function CityServicePage({ params }: Props) {
         </div>
 
         {/* Stats Bar */}
-        <section className="service-stats-bar">
+        <section className="service-stats-bar" data-chrome>
           <div className="container">
             <div className="service-stats-grid">
               {stats.map((stat, idx) => (
@@ -472,11 +478,17 @@ export default async function CityServicePage({ params }: Props) {
         {/* Bloco factual da cidade, com o servico dentro das frases. Sem o
             servico, as 7 paginas desta cidade repetiriam o mesmo texto e ele
             deixaria de ser conteudo proprio. Ver CityLocalBrief.tsx. */}
-        <CityLocalBrief city={city} service={{ slug: serviceSlug, label: service.title ?? serviceSlug }} />
+        {copy ? (
+          <PageCopyBlock copy={copy} eyebrow={`${service.name} in ${city.name}`} />
+        ) : (
+          <>
+            <CityLocalBrief city={city} service={{ slug: serviceSlug, label: service.title ?? serviceSlug }} />
 
-        {/* Era, building mix, size, value and weather of THIS town applied to THIS
-            service, plus the nearest real jobs. See app/data/servicePlan.ts. */}
-        <ServicePlan citySlug={city.slug} cityName={city.name} service={serviceSlug} serviceName={service.name} />
+            {/* Era, building mix, size, value and weather of THIS town applied to THIS
+                service, plus the nearest real jobs. See app/data/servicePlan.ts. */}
+            <ServicePlan citySlug={city.slug} cityName={city.name} service={serviceSlug} serviceName={service.name} />
+          </>
+        )}
 
         {/* What We Offer */}
         <section className="service-section service-section-gray">
@@ -484,9 +496,11 @@ export default async function CityServicePage({ params }: Props) {
             <div className="service-section-header">
               <span className="service-section-badge">Our {city.name} Services</span>
               <h2 className="service-section-title">{service.name} Services in {city.name}, MA</h2>
-              <p className="service-section-subtitle">
-                {uniqueServiceContent?.uniqueDescription || `Complete ${service.name.toLowerCase()} solutions tailored for ${city.name} homes and businesses in ${city.county || 'Massachusetts'}`}
-              </p>
+              {!copy && (
+                <p className="service-section-subtitle">
+                  {uniqueServiceContent?.uniqueDescription || `Complete ${service.name.toLowerCase()} solutions tailored for ${city.name} homes and businesses in ${city.county || 'Massachusetts'}`}
+                </p>
+              )}
             </div>
 
             <div className="service-offerings-grid">
@@ -501,7 +515,7 @@ export default async function CityServicePage({ params }: Props) {
         </section>
 
         {/* Photo Gallery */}
-        <section className="service-section service-section-white">
+        <section className="service-section service-section-white" data-chrome>
           <div className="container">
             <div className="service-section-header">
               <span className="service-section-badge">Our Work</span>
@@ -538,7 +552,7 @@ export default async function CityServicePage({ params }: Props) {
         </section>
 
         {/* Other Services in This City */}
-        <section className="service-section service-section-gray">
+        <section className="service-section service-section-gray" data-chrome>
           <div className="container">
             <div className="service-section-header">
               <span className="service-section-badge">More Services</span>
@@ -564,7 +578,7 @@ export default async function CityServicePage({ params }: Props) {
         </section>
 
         {/* FAQ Section - City + Service Specific */}
-        {uniqueServiceContent?.faq && uniqueServiceContent.faq.length > 0 && (
+        {!copy && uniqueServiceContent?.faq && uniqueServiceContent.faq.length > 0 && (
           <section className="service-section service-section-gray">
             <div className="container">
               <div className="service-section-header">
@@ -613,12 +627,12 @@ export default async function CityServicePage({ params }: Props) {
         )}
 
         {/* CTA Section */}
-        <section className="service-cta-red">
+        <section className="service-cta-red" data-chrome>
           <div className="container">
             <div className="service-cta-content">
               <h2 className="service-cta-title">Your {city.name} Home Deserves the Best - Let&apos;s Talk</h2>
               <p className="service-cta-subtitle">
-                {uniqueServiceContent?.closingPitch || `Licensed, $2M insured & 5-star rated. Estimates scheduled within 24-48 hours. No obligation.`}
+                {(!copy && uniqueServiceContent?.closingPitch) || `Licensed, $2M insured & 5-star rated. Estimates scheduled within 24-48 hours. No obligation.`}
               </p>
               <div className="service-cta-buttons">
                 <a href={`tel:${BUSINESS.phoneRaw}`} className="service-cta-btn-white">
@@ -639,8 +653,8 @@ export default async function CityServicePage({ params }: Props) {
       {/* Footer */}
       {/* Prefers projects of THIS trade in this town, falls back to any
           documented job there. Renders nothing when we have none. */}
-      <CityProof citySlug={city.slug} cityName={city.name} state={city.state ?? 'MA'} service={serviceSlug} />
-      <HousingBlock citySlug={city.slug} cityName={city.name} service={serviceSlug} serviceName={service.name} />
+      <CityProof citySlug={city.slug} cityName={city.name} state={city.state ?? 'MA'} service={serviceSlug} showLede={!copy} />
+      {!copy && <HousingBlock citySlug={city.slug} cityName={city.name} service={serviceSlug} serviceName={service.name} />}
 
       <ReviewsSection />
       <Footer />

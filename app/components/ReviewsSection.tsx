@@ -9,7 +9,7 @@ import ReviewsWidget from './ReviewsWidget'
  */
 export default function ReviewsSection() {
   return (
-    <section id="reviews" className="section reviews-section">
+    <section id="reviews" className="section reviews-section" data-chrome>
       <div className="container">
         <div className="section-header">
           <h2>What Our Customers Say</h2>

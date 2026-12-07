@@ -325,7 +325,7 @@ export default function InteriorPaintingPage() {
       <section className="service-section service-section-white" style={{ paddingTop: '3rem', paddingBottom: '0' }}>
         <div className="container">
           <p className="service-summary" style={{ fontSize: '1.0625rem', lineHeight: '1.8', color: '#374151', maxWidth: '900px' }}>
-            <strong>JH Painting Services</strong> provides professional interior painting across <strong>117+ cities in Massachusetts</strong>. Based in Marlborough, MA, we are a licensed, <strong>$2M insured</strong>, and <strong>EPA Lead-Safe certified</strong> painting contractor. We exclusively use premium <strong>Benjamin Moore</strong> and <strong>Sherwin-Williams</strong> paints with a <strong>3-year warranty</strong>. Contact us for a free estimate. Call <strong><a href="tel:+15086908886" style={{ color: '#CC0000' }}>(508) 690-8886</a></strong> for a free estimate.
+            From our shop in Marlborough, MA, <strong>JH Painting Services</strong> handles walls, ceilings, trim and doors inside homes in <strong>117+ Massachusetts cities</strong>. The company is licensed, carries <strong>$2M in insurance</strong> and holds <strong>EPA Lead-Safe certification</strong>; interiors are done in <strong>Benjamin Moore</strong> or <strong>Sherwin-Williams</strong> products and backed by a <strong>3-year warranty</strong>. For a free estimate, call <strong><a href="tel:+15086908886" style={{ color: '#CC0000' }}>(508) 690-8886</a></strong>.
           </p>
         </div>
       </section>
@@ -334,7 +334,7 @@ export default function InteriorPaintingPage() {
       <section className="service-section service-section-white" style={{ paddingTop: '2rem', paddingBottom: '2rem' }}>
         <div className="container">
           <div style={{ textAlign: 'center', padding: '2rem 0' }}>
-            <p style={{ fontSize: '1.125rem', color: '#374151', marginBottom: '1rem' }}>Every project is unique. Contact us for a free, personalized estimate tailored to your home.</p>
+            <p style={{ fontSize: '1.125rem', color: '#374151', marginBottom: '1rem' }} data-chrome>Every project is unique. Contact us for a free, personalized estimate tailored to your home.</p>
             <a href="tel:+15086908886" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: '#CC0000', color: '#fff', padding: '0.875rem 2rem', borderRadius: '0.5rem', fontWeight: 600, textDecoration: 'none', fontSize: '1.0625rem' }}>Call (508) 690-8886 - Free Estimate</a>
           </div>
         </div>
@@ -393,7 +393,7 @@ export default function InteriorPaintingPage() {
                 <div className="service-gallery-overlay">
                   <div>
                     <span className="service-gallery-badge">{image.category}</span>
-                    <p className="service-gallery-label">{image.alt}</p>
+                    <p className="service-gallery-label" data-chrome>{image.alt}</p>
                   </div>
                 </div>
               </div>
@@ -403,7 +403,7 @@ export default function InteriorPaintingPage() {
       </section>
 
       {/* Before/After Section */}
-      <section className="before-after-section">
+      <section className="before-after-section" data-chrome>
         <div className="container">
           <div className="section-header section-header-enhanced">
             <span className="section-eyebrow">See The Difference</span>
@@ -438,7 +438,7 @@ export default function InteriorPaintingPage() {
       </section>
 
       {/* About Us Section */}
-      <section className="service-section service-section-white">
+      <section className="service-section service-section-white" data-chrome>
         <div className="container">
           <div className="service-about-grid">
             <div className="service-about-image-wrapper">
@@ -484,7 +484,7 @@ export default function InteriorPaintingPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="service-cta-red">
+      <section className="service-cta-red" data-chrome>
         <div className="container">
           <div className="service-cta-content">
             <h2 className="service-cta-title">Ready to Transform Your Interior?</h2>

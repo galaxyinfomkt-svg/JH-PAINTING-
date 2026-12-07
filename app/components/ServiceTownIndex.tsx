@@ -24,7 +24,7 @@ export default function ServiceTownIndex({ service, serviceName }: { service: st
     .sort((a, b) => b[1].length - a[1].length)
 
   return (
-    <section className="town-index" aria-labelledby="town-index-h">
+    <section className="town-index" aria-labelledby="town-index-h" data-chrome>
       <div className="town-index-inner">
         <h2 id="town-index-h" className="town-index-h">{serviceName} by town</h2>
         <p className="town-index-sub">

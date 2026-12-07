@@ -3895,7 +3895,7 @@ Your fence faces:
 ### Step 5: Curing
 
 **Allow Proper Time:**
-- Keep traffic off for 24-48 hours
+- Let it cure a day or two before anything leans on it
 - No water contact for 24 hours
 - Full cure: 3-7 days
 
@@ -3903,12 +3903,12 @@ Your fence faces:
 
 ### Factors That Affect the Scope
 
-The work involved in staining a fence varies widely from one property to the next. These are the factors that matter most:
+No two fence jobs take the same effort. What decides how big yours is:
 
-- **Linear feet of fencing:** Longer runs require more prep, more stain, and more time
+- **Linear feet of fencing:** every extra section is more boards to clean, sand and coat
 - **Fence height:** Taller fences mean more surface area and more reach
 - **Current condition:** Weathered, peeling, or previously coated fences need far more prep
-- **Stain type selected:** Solid stains and multi-step systems take longer to apply
+- **Stain chosen:** a solid color or a two-part system adds coats, and coats add hours
 - **Repairs needed:** Loose boards, popped fasteners, and rot must be addressed first
 - **Access difficulty:** Tight side yards, slopes, and landscaping all slow the work
 
@@ -3986,9 +3986,9 @@ Regular staining is what keeps a wood fence sound and attractive for the long ha
 
 ## Schedule Your Fence Staining Today
 
-Don't let another New England winter damage your fence. Contact JH Painting Services for a free fence assessment and staining quote.
+A fence that goes into winter sealed comes out of it in far better shape. Ask JH Painting Services to look at yours and quote the staining.
 
-**Call (508) 690-8886 or request your free estimate online!**
+**Phone (508) 690-8886, or send the quote form, and we will set up a visit.**
     `,
     image: 'https://storage.googleapis.com/msgsndr/0Def8kzJShLPuKrPk5Jw/media/68064ed8773e16490df7d065.png',
     category: 'Home Improvement',
@@ -5826,7 +5826,7 @@ Wallpaper removal is one of the most requested services we provide at JH Paintin
 - Buyers prefer painted walls
 - Wallpaper can date your home
 - Easier for buyers to envision space
-- Can affect buyer interest and how quickly a home sells
+- Listing photos show it, and buyers price in the removal
 
 ## Types of Wallpaper
 

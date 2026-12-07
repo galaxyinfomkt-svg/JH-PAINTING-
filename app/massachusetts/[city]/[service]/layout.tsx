@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { pageCopy } from '@/app/data/pageCopy'
 import { getCityBySlug, getCityState, normalizeCitySlug } from '@/app/data/cities'
 import { composeMeta, SERVICE_LABELS } from '@/app/data/cityServiceComposer'
 import { shouldIndexCityService } from '@/app/data/indexing'
@@ -47,7 +48,10 @@ export async function generateMetadata({ params }: { params: Promise<{ city: str
   // 46% of descriptions (worst case 226 chars). composeMeta() measures as it
   // assembles, so overflow is structurally impossible and the phone CTA is
   // always the last thing kept.
-  const { title, description, keywords } = composeMeta(city, service)
+  const composed = composeMeta(city, service)
+  const { title, keywords } = composed
+  // Hand-written meta when the town has copy (app/data/pageCopy.ts).
+  const description = pageCopy(city.slug, service)?.meta ?? composed.description
 
   return generatePageMetadata({
     title,

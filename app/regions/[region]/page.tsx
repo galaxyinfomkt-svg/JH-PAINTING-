@@ -1,6 +1,8 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { regionCopy } from '@/app/data/pageCopy'
+import PageCopyBlock from '@/app/components/PageCopyBlock'
 import { regions, getRegionBySlug } from '@/app/data/regions'
 import { getCityBySlug, normalizeCitySlug } from '@/app/data/cities'
 import Header from '@/app/components/Header'
@@ -71,6 +73,10 @@ export default async function RegionPage({ params }: Props) {
     .map(slug => getCityBySlug(slug))
     .filter(Boolean)
 
+  // Hand-written hub copy (app/data/pageCopy.ts), compared across the region's
+  // own towns. Replaces the "why us" list, which was the same on all 7 hubs.
+  const copy = regionCopy(region.slug, 'region')
+
   return (
     <>
       <Header cityName={region.name} />
@@ -110,7 +116,7 @@ export default async function RegionPage({ params }: Props) {
                 </h1>
 
                 <p style={{ fontSize: 'clamp(1rem, 2vw, 1.25rem)', color: 'rgba(255,255,255,0.9)', lineHeight: 1.7, marginBottom: '2rem', maxWidth: '640px' }}>
-                  {region.heroSubtext}
+                  {copy?.lede ?? region.heroSubtext}
                 </p>
 
                 <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginBottom: '2.5rem' }}>
@@ -152,7 +158,7 @@ export default async function RegionPage({ params }: Props) {
         </section>
 
         {/* Stats Bar */}
-        <section style={{ background: '#0F172A', padding: '1.5rem 0' }}>
+        <section style={{ background: '#0F172A', padding: '1.5rem 0' }} data-chrome>
           <div className="container">
             <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '3rem', flexWrap: 'wrap' }}>
               {[
@@ -203,7 +209,7 @@ export default async function RegionPage({ params }: Props) {
         </section>
 
         {/* Portfolio Gallery */}
-        <section className="city-section city-section-dark">
+        <section className="city-section city-section-dark" data-chrome>
           <div className="container">
             <div className="city-section-header">
               <span className="city-badge city-badge-dark">Our Portfolio</span>
@@ -231,7 +237,10 @@ export default async function RegionPage({ params }: Props) {
           </div>
         </section>
 
-        {/* Why Choose Us */}
+        {copy && <PageCopyBlock copy={copy} eyebrow={`Painting across ${region.name}`} />}
+
+        {/* Why Choose Us - stands in only until the hub has hand-written copy */}
+        {!copy && (
         <section className="city-section city-section-gray">
           <div className="container">
             <div className="city-section-header">
@@ -249,6 +258,7 @@ export default async function RegionPage({ params }: Props) {
             </div>
           </div>
         </section>
+        )}
 
         {/* Local Expertise + Owner */}
         <section className="city-section city-section-white">
@@ -263,7 +273,7 @@ export default async function RegionPage({ params }: Props) {
                     style={{ objectFit: 'cover', width: '100%', height: 'auto' }}
                   />
                 </div>
-                <div className="city-about-badge">
+                <div className="city-about-badge" data-chrome>
                   <div className="city-about-badge-number">40+</div>
                   <div className="city-about-badge-label">5-Star Google Reviews</div>
                 </div>
@@ -272,7 +282,7 @@ export default async function RegionPage({ params }: Props) {
                 <span className="city-badge city-badge-red">Local Expertise</span>
                 <h2>Your Trusted {region.name} Painting Contractor</h2>
                 <p>{region.localExpertise}</p>
-                <div className="city-about-features">
+                <div className="city-about-features" data-chrome>
                   {[
                     { icon: ShieldIcon, title: 'Licensed & $2M Insured' },
                     { icon: StarIcon, title: '40+ 5-Star Reviews' },
@@ -292,7 +302,7 @@ export default async function RegionPage({ params }: Props) {
         </section>
 
         {/* Services Grid */}
-        <section className="city-section city-section-gray">
+        <section className="city-section city-section-gray" data-chrome>
           <div className="container">
             <div className="city-section-header">
               <span className="city-badge city-badge-blue">Our Services</span>
@@ -318,7 +328,7 @@ export default async function RegionPage({ params }: Props) {
         </section>
 
         {/* Cities Grid */}
-        <section className="city-section city-section-white">
+        <section className="city-section city-section-white" data-chrome>
           <div className="container">
             <div className="city-section-header">
               <span className="city-badge city-badge-red">Service Areas</span>
@@ -341,7 +351,7 @@ export default async function RegionPage({ params }: Props) {
         </section>
 
         {/* Other Regions */}
-        <section className="city-section city-section-gray" style={{ padding: '4rem 0' }}>
+        <section className="city-section city-section-gray" style={{ padding: '4rem 0' }} data-chrome>
           <div className="container">
             <div className="city-section-header" style={{ marginBottom: '2rem' }}>
               <h2 style={{ fontSize: '1.5rem', fontWeight: 700, color: '#0F172A' }}>Other Service Regions</h2>
@@ -355,7 +365,7 @@ export default async function RegionPage({ params }: Props) {
         </section>
 
         {/* CTA */}
-        <section className="city-cta-section">
+        <section className="city-cta-section" data-chrome>
           <div className="city-cta-pattern" />
           <div className="container">
             <div className="city-cta-content">

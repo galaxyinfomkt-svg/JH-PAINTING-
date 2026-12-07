@@ -2,6 +2,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import Script from 'next/script'
 import { notFound } from 'next/navigation'
+import { pageCopy } from '@/app/data/pageCopy'
+import PageCopyBlock from '@/app/components/PageCopyBlock'
 
 // Inline SVG icons - eliminates lucide-react bundle (saves ~50KB)
 const PhoneIcon = ({ size = 20 }: { size?: number }) => (
@@ -234,17 +236,19 @@ function generateCitySchema(
           }
         ]
       },
-      {
-        "@type": "FAQPage",
-        "mainEntity": faqs.map(faq => ({
-          "@type": "Question",
-          "name": faq.question,
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": faq.answer
-          }
-        }))
-      }
+      ...(faqs.length
+        ? [{
+            "@type": "FAQPage",
+            "mainEntity": faqs.map(faq => ({
+              "@type": "Question",
+              "name": faq.question,
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": faq.answer
+              }
+            }))
+          }]
+        : [])
     ]
   }
 }
@@ -330,11 +334,15 @@ export default async function CityPage({ params }: Props) {
     notFound()
   }
 
+  // Hand-written copy for this town (app/data/pageCopy.ts). When present it
+  // replaces the composed brief, plan, housing block and templated FAQ.
+  const copy = pageCopy(city.slug, 'city')
+
   const citySchema = generateCitySchema(
     city.name,
     city.county || 'Massachusetts',
     citySlug,
-    cityContent.faq
+    copy ? [] : cityContent.faq
   )
 
   // Real job photos: this town's own jobs first, then other towns, each tile
@@ -452,7 +460,7 @@ export default async function CityPage({ params }: Props) {
                 marginBottom: '2rem',
                 maxWidth: '600px'
               }}>
-                {`Professional painters in ${city.name}, MA. Premium Benjamin Moore & Sherwin-Williams paints. Licensed, $2M insured, 40+ 5-star reviews. FREE estimates!`}
+                {copy?.lede ?? `Professional painters in ${city.name}, MA. Premium Benjamin Moore & Sherwin-Williams paints. Licensed, $2M insured, 40+ 5-star reviews. FREE estimates!`}
               </p>
 
               <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginBottom: '2.5rem' }}>
@@ -521,7 +529,7 @@ export default async function CityPage({ params }: Props) {
       </section>
 
       {/* Google Reviews Bar */}
-      <div className="google-reviews-bar">
+      <div className="google-reviews-bar" data-chrome>
         <div className="container">
           <div className="google-reviews-bar-content">
             <svg className="google-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -552,7 +560,7 @@ export default async function CityPage({ params }: Props) {
       </div>
 
       {/* Trust Indicators Bar */}
-      <section style={{ background: '#0F172A', padding: '1.5rem 0' }}>
+      <section style={{ background: '#0F172A', padding: '1.5rem 0' }} data-chrome>
         <div className="container">
           <div style={{
             display: 'flex',
@@ -577,7 +585,7 @@ export default async function CityPage({ params }: Props) {
       </section>
 
       {/* Services in City Section */}
-      <section className="city-section city-section-white">
+      <section className="city-section city-section-white" data-chrome>
         <div className="container">
           <div className="city-section-header">
             <span className="city-badge city-badge-red">
@@ -619,7 +627,7 @@ export default async function CityPage({ params }: Props) {
       </section>
 
       {/* Photo Gallery Section */}
-      <section className="city-section city-section-dark">
+      <section className="city-section city-section-dark" data-chrome>
         <div className="container">
           <div className="city-section-header">
             <span className="city-badge city-badge-dark">
@@ -672,10 +680,18 @@ export default async function CityPage({ params }: Props) {
           referencia, CEPs, distancia e vizinhas reais, todos vindos de
           cities.ts. Ver o cabecalho de CityLocalBrief.tsx para a medicao que
           motivou isto. */}
-      <CityLocalBrief city={city} />
-      <ServicePlan citySlug={city.slug} cityName={city.name} />
+      {copy ? (
+        <PageCopyBlock copy={copy} eyebrow={`Painting in ${city.name}`} />
+      ) : (
+        <>
+          <CityLocalBrief city={city} />
+          <ServicePlan citySlug={city.slug} cityName={city.name} />
+        </>
+      )}
 
-      {/* Expanded FAQ Section */}
+      {/* Expanded FAQ Section - the composed FAQ only stands in when the town
+          has no hand-written copy yet. */}
+      {!copy && (
       <section className="city-section city-section-dark">
         <div className="container">
           <div className="city-section-header">
@@ -703,9 +719,10 @@ export default async function CityPage({ params }: Props) {
           </div>
         </div>
       </section>
+      )}
 
       {/* CTA Section */}
-      <section className="city-cta-section">
+      <section className="city-cta-section" data-chrome>
         <div className="city-cta-pattern" />
         <div className="container">
           <div className="city-cta-content">
@@ -745,8 +762,8 @@ export default async function CityPage({ params }: Props) {
 
       {/* First-hand proof: renders only when we hold real photographs from
           this town. See app/data/projects.ts. */}
-      <CityProof citySlug={city.slug} cityName={city.name} state={city.state ?? 'MA'} />
-      <HousingBlock citySlug={city.slug} cityName={city.name} />
+      <CityProof citySlug={city.slug} cityName={city.name} state={city.state ?? 'MA'} showLede={!copy} />
+      {!copy && <HousingBlock citySlug={city.slug} cityName={city.name} />}
       <CityVideo citySlug={city.slug} cityName={city.name} state={city.state ?? 'MA'} />
 
       <ReviewsSection />

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { regionCopy } from '@/app/data/pageCopy'
 import { regions, getRegionBySlug } from '@/app/data/regions'
 import { generatePageMetadata, composeTitle } from '@/lib/seo'
 
@@ -32,7 +33,7 @@ export async function generateMetadata({ params }: { params: Promise<{ region: s
     title: composeTitle(`Painters in ${region.name}`, [', MA', ' | JH Painting']),
     // region.description is editorial body copy and overflows the SERP.
     // metaDescription is written to fit; see app/data/regions.ts.
-    description: region.metaDescription,
+    description: regionCopy(region.slug, 'region')?.meta ?? region.metaDescription,
     path: `/regions/${region.slug}`,
     ogImageAlt: `Professional Painting Services in ${region.name}`,
     keywords: `painters ${region.name} MA, house painters ${region.name}, painting services ${region.name} Massachusetts`,

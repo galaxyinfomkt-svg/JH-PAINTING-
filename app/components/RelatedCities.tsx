@@ -40,6 +40,7 @@ export default function RelatedCities({ citySlug, cityName, serviceSlug, limit =
   return (
     <section
       aria-labelledby="related-cities-heading"
+      data-chrome
       style={{ padding: '3rem 0', background: '#f8f9fa' }}
     >
       <div className="container">

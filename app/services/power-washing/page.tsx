@@ -431,7 +431,7 @@ export default function PowerWashingPage() {
         <section className="service-section service-section-white" style={{ paddingTop: '2rem', paddingBottom: '2rem' }}>
           <div className="container">
             <div style={{ textAlign: 'center', padding: '2rem 0' }}>
-              <p style={{ fontSize: '1.125rem', color: '#374151', marginBottom: '1rem' }}>Every project is unique. Contact us for a free, personalized estimate tailored to your needs.</p>
+              <p style={{ fontSize: '1.125rem', color: '#374151', marginBottom: '1rem' }} data-chrome>Every project is unique. Contact us for a free, personalized estimate tailored to your needs.</p>
               <a href="tel:+15086908886" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: '#CC0000', color: '#fff', padding: '0.875rem 2rem', borderRadius: '0.5rem', fontWeight: 600, textDecoration: 'none', fontSize: '1.0625rem' }}>Call (508) 690-8886 - Free Estimate</a>
             </div>
           </div>
@@ -525,7 +525,7 @@ export default function PowerWashingPage() {
         </section>
 
         {/* Before/After Section */}
-        <section className="before-after-section">
+        <section className="before-after-section" data-chrome>
           <div className="container">
             <div className="section-header section-header-enhanced">
               <span className="section-eyebrow">See The Difference</span>
@@ -628,7 +628,7 @@ export default function PowerWashingPage() {
         </section>
 
         {/* CTA Section */}
-        <section className="service-cta-red">
+        <section className="service-cta-red" data-chrome>
           <div className="container">
             <div className="service-cta-content">
               <h2 className="service-cta-title">Your Property Deserves the Best - Let&apos;s Talk</h2>

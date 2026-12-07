@@ -411,7 +411,7 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
                 </div>
 
                 {/* Author Box */}
-                <div className="blog-author-box">
+                <div className="blog-author-box" data-chrome>
                   <Image
                     src={post.authorImage}
                     alt={post.author}
@@ -433,7 +433,7 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
               </div>
 
               {/* Sidebar */}
-              <aside className="blog-sidebar">
+              <aside className="blog-sidebar" data-chrome>
                 {/* CTA Card */}
                 <div className="blog-sidebar-cta">
                   <h3>Need Professional Painting?</h3>
@@ -501,7 +501,7 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
 
         {/* Related Posts */}
         {relatedPosts.length > 0 && (
-          <section className="blog-related-section">
+          <section className="blog-related-section" data-chrome>
             <div className="container">
               <h2>Related Articles</h2>
               <div className="blog-related-grid">
@@ -538,7 +538,7 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
         )}
 
         {/* CTA Section */}
-        <section className="cta-section">
+        <section className="cta-section" data-chrome>
           <div className="container">
             <div className="cta-content">
               <h2>Ready to Transform Your Space?</h2>

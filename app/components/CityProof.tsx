@@ -75,12 +75,17 @@ export default function CityProof({
   cityName,
   state = 'MA',
   service,
+  showLede = true,
 }: {
   citySlug: string
   cityName: string
   state?: string
   /** When set, prefer projects of this trade but fall back to any in town. */
   service?: string
+  /** False on pages with hand-written copy (app/data/pageCopy.ts): that copy
+   *  already describes these jobs, and this composed narrative would repeat
+   *  word for word on all 8 pages of the town. */
+  showLede?: boolean
 }) {
   const all = projectsForCity(citySlug)
   if (all.length === 0) return null
@@ -97,19 +102,21 @@ export default function CityProof({
   )
 
   return (
-    <section className="cityproof" aria-labelledby="cityproof-h">
+    <section className="cityproof" aria-labelledby="cityproof-h" data-chrome={showLede ? undefined : true}>
       <div className="cityproof-inner">
         <p className="cityproof-eyebrow">Documented work</p>
         <h2 id="cityproof-h" className="cityproof-h">
           Jobs we&apos;ve finished in {cityName}
         </h2>
-        <div className="cityproof-lede">
-          {proofNarrative(shown, cityName, state, photos.length).map((line) => (
-            <p key={line.slice(0, 40)}>{line}</p>
-          ))}
-        </div>
+        {showLede && (
+          <div className="cityproof-lede">
+            {proofNarrative(shown, cityName, state, photos.length).map((line) => (
+              <p key={line.slice(0, 40)}>{line}</p>
+            ))}
+          </div>
+        )}
 
-        <ul className="cityproof-jobs">
+        <ul className="cityproof-jobs" data-chrome>
           {shown.map((p) => (
             <li key={p.slug}>
               <span className="cityproof-jt">

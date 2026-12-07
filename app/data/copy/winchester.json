@@ -1,0 +1,212 @@
+{
+ "slug": "winchester",
+ "pages": {
+  "city": {
+   "lede": "At 22 miles east of our Marlborough base, Winchester sits on the eastern side of where we regularly work, and its houses are older and larger than in most places we go. More than a third were built before 1940.",
+   "meta": "Painting in Winchester, MA: 37% of homes built before 1940, 7.6 rooms at the median, a $1,181,700 median value and about 114 good exterior days a year.",
+   "sections": [
+    {
+     "h": "A prewar town, with a postwar ring",
+     "p": [
+      "Of Winchester's 8,283 dwellings, a remarkable 37% predate 1940. Count everything raised before 1980 and the share climbs to 75%. The postwar boom shows up as well, with 15% from the 1950s, the busiest decade since 1940, and if you ranked every house by age the one in the exact middle would date to 1954. Just one home in ten is newer than 2000.",
+      "These are big houses, mostly owner-run. About 71% are free-standing single-family homes and 83% are occupied by whoever owns them. Seven or eight rooms, 7.6 at the median, is typical, and the Census midpoint for value reaches $1,181,700."
+     ]
+    },
+    {
+     "h": "What century-old houses demand",
+     "p": [
+      "A house from before the First World War brings plaster walls, old-growth clapboard or shingle, deep window casings, porch columns, and paint stacked up over generations, the bottom coats very likely lead-based. Painting it well is slow work: hand scraping, careful sanding with dust collection, wood repairs that match existing profiles, and primers chosen to bond to old oil coats. On houses at this value, the finish gets close scrutiny, and that scrutiny falls mostly on the prep."
+     ]
+    },
+    {
+     "h": "The weather we plan against",
+     "p": [
+      "Ten years of daily records for this patch of Middlesex County show frost easing off by mid April and resuming early in November, around 208 days apart. Only a little over half of them are any use for exterior work: roughly 114 days on which the boards are dry, the afternoon is warm and the evening holds mild. Precipitation turns up on some 127 days, snowfall lands near 39 inches, and about 86 times each winter the thermometer drops under 32F only to rebound by afternoon."
+     ]
+    },
+    {
+     "h": "Our nearest documented work",
+     "p": [
+      "Winchester is not yet among the towns in our project record. The nearest documented job is in Waltham, 7 miles southwest, where the outside of a church got a restoration from us in September 2025. After that come a Newton house we painted in October 2024 and a Boston home whose rooms we repainted one at a time in May 2024. Woburn, Arlington, Medford, Stoneham and Belmont are all neighbors on the same eastern loop."
+     ]
+    }
+   ]
+  },
+  "interior-painting": {
+   "lede": "Winchester interiors are large, 7.6 rooms at the median, and very often old: 37% of homes predate 1940. That means plaster, tall trim and many layers of earlier paint in rooms that people expect to look immaculate.",
+   "meta": "Interior painting in Winchester, MA: plaster repair, prewar woodwork, stair halls and phased schedules in 7.6-room homes, booked through winter.",
+   "sections": [
+    {
+     "h": "Plaster that has moved for a century",
+     "p": [
+      "Prewar plaster in Winchester has lived through a hundred heating seasons, and it shows. Cracks radiate from door and window corners, ceilings sag where keys have let go of the lath, and old repairs stand proud of the wall. We reattach loose ceiling plaster with plaster washers, cut and mesh-tape the cracks, then skim with a setting compound so the surface reads as one plane under a raking light. Only then does primer go on.",
+      "That work matters more on a big wall of a big room, where every ripple catches the eye."
+     ]
+    },
+    {
+     "h": "Woodwork with a long history",
+     "p": [
+      "Wide casings, built-up baseboards, paneled doors and stair balusters are the heart of these interiors, and they usually wear oil paint over older oil paint, with lead likely in the deepest coats. We degloss, scrape any failing areas, sand only with vacuum extraction and lay a bonding primer before a durable trim enamel. Doors are often removed and painted flat to avoid runs."
+     ]
+    },
+    {
+     "h": "Phasing a seven-room house",
+     "p": [
+      "With rooms numbering around seven or eight, we usually split a full interior into stages, often bedrooms first, then living spaces, then the front hall and staircase on their own, since a tall stairwell needs planks or scaffolding. Winter suits this work well. The interior project we have documented closest to Winchester is a room-by-room repaint in Boston, completed in May 2024."
+     ]
+    }
+   ]
+  },
+  "exterior-painting": {
+   "lede": "Winchester gives exterior paint roughly 114 good days in an average year. On houses where much of the siding and trim is a century old, more of those days go into preparation than into finish coats.",
+   "meta": "Exterior painting in Winchester, MA: about 114 workable days, 127 wet days and 86 freeze-thaw days a year on prewar clapboard, shingle and trim.",
+   "sections": [
+    {
+     "h": "A season measured in dry days",
+     "p": [
+      "Frost-free weather lasts about 208 days here, yet only the days that stay dry, warm up to 60F in the afternoon and stay at 40F or above after dark count toward a paint schedule. Latex brushed out ahead of a cold night may never fuse properly, and oil primers left damp collect pollen. That trims the season to around 114 workable days, and an exterior on a large old house can use a good share of them.",
+      "Very hot days, about ten a summer, push us to the shaded elevations so the paint can flow before it sets."
+     ]
+    },
+    {
+     "h": "Old-growth wood and the freeze-thaw cycle",
+     "p": [
+      "Clapboard and shingles from before 1940 are often dense old-growth lumber that has held up remarkably well, provided water stays out. Each winter brings about 86 trips across 32F, and wherever caulk has split or paint has cracked, moisture gets in, freezes and lifts the film. Look along the lower edge of boards, on the tops of window caps, on porch rails and on the base of columns.",
+      "Proper prep here means hand scraping, sanding with dust collection under lead-safe practice, consolidating or replacing decayed wood, an oil-based or bonding primer on bare spots, fresh caulk and then finish coats."
+     ]
+    },
+    {
+     "h": "The nearest exterior we have documented",
+     "p": [
+      "None of our exterior work is in Winchester yet. Seven miles away in Waltham, we restored the exterior of a church in September 2025, an old building with the same kind of weathered wood and paint layers."
+     ]
+    }
+   ]
+  },
+  "commercial-painting": {
+   "lede": "Winchester is mostly owner-occupied houses, but 14% of its housing is in buildings of five units or more and another 15% in townhouses and two-to-four-family buildings. Those, plus the town's offices and shops, make up most commercial painting here.",
+   "meta": "Commercial painting in Winchester, MA for condo buildings, townhouse associations, small apartment houses, offices and shops, done around occupants.",
+   "sections": [
+    {
+     "h": "Condominium buildings and their residents",
+     "p": [
+      "In a town with values this high, many multi-unit buildings are condominiums, and their boards tend to plan painting years ahead. Lobbies, corridors and stairwells are painted in segments with residents still coming and going, so every door stays reachable, wet surfaces are marked and the coatings chosen give off little odor. Exterior trim and doors are scheduled into dry summer weeks with notice to each owner.",
+      "A written color and sheen standard for the building keeps later touch-ups invisible."
+     ]
+    },
+    {
+     "h": "Older converted houses",
+     "p": [
+      "Two-to-four-family buildings, 8% of the housing, are frequently old houses divided into units. They bring prewar exteriors, stacked porches and lead-bearing trim paint, combined with the need to keep every household's entrance usable. We phase these by elevation and by porch so no one is shut out."
+     ]
+    },
+    {
+     "h": "Offices, shops and a documented example",
+     "p": [
+      "Professional offices and storefronts are painted outside business hours. Our documented commercial work nearest to Winchester is a long drive west in Marlborough, 22 miles: Roto-Rooter's employee cafeteria, repainted in October 2025 and photographed on the first and last days. It had to be ready for staff the next working day, the same deadline most small businesses have."
+     ]
+    }
+   ]
+  },
+  "residential-painting": {
+   "lede": "Free-standing houses are 71% of Winchester's housing, and the median home value is $1,181,700. Painting houses like these is usually a long-range plan across interior rooms, exterior surfaces and trim.",
+   "meta": "Residential painting in Winchester, MA: long-range interior and exterior plans for large, older detached homes, sequenced around weather.",
+   "sections": [
+    {
+     "h": "Planning a large house over several seasons",
+     "p": [
+      "A 7.6-room house with deep porches and elaborate trim is rarely painted top to bottom in one go. A more workable approach is a plan spread over two or three years: the exterior when it needs it, rooms grouped by floor in the colder months, and smaller items like doors, shutters and railings fitted in between. Settling the color scheme first, especially trim whites inside and out, keeps every phase consistent."
+     ]
+    },
+    {
+     "h": "Old houses need honest scopes",
+     "p": [
+      "With 37% of homes built before 1940, many residential jobs here involve wood repair, lead-safe paint removal on trim and sash, and plaster work inside. Those tasks can take as long as the painting itself, and a fair estimate has to spell them out. Houses from the 1950s, the busiest decade since 1940, are simpler but still tend to need caulk, trim repair and updates to tired interiors.",
+      "Owners of houses at this value often care as much about clean lines and smooth trim as about color, and that comes from preparation."
+     ]
+    },
+    {
+     "h": "Nearby residential work",
+     "p": [
+      "There is no Winchester house in our documented work yet. Our nearest residential painting job is nine miles south in Newton, from October 2024, recorded in writing but without photographs."
+     ]
+    }
+   ]
+  },
+  "cabinet-painting": {
+   "lede": "Older Winchester houses often have more painted cabinetry than just the kitchen: butler's pantries, built-in china cabinets, bookcases and window seats. In 7.6-room homes, a cabinet job can run through several rooms.",
+   "meta": "Cabinet painting in Winchester, MA: kitchens, pantries, built-in china cabinets and bookcases in older homes, with doors sprayed off-site.",
+   "sections": [
+    {
+     "h": "Pantries and built-ins in prewar houses",
+     "p": [
+      "Houses built before 1940, more than a third of Winchester's stock, often include original cabinetry beyond the kitchen: glass-front china cabinets, pantry cupboards, bookcases flanking a fireplace. These are part of the house's character and are painted in place. Old finishes are tested, failing layers taken down with lead-safe methods, and a bonding primer applied before the enamel. Glass is masked rather than removed where the glazing is original."
+     ]
+    },
+    {
+     "h": "Kitchens done in the shop and on site",
+     "p": [
+      "For kitchen cabinets, doors and drawer faces come off, are tagged by position and go to our shop to be cleaned, sanded, primed and sprayed level for an even, brush-free surface. Cases, frames and islands are prepared and painted on site with counters and floors masked. The kitchen stays in use for most of the job.",
+      "Hardware updates fit in naturally; holes from old hardware are filled and sanded before primer."
+     ]
+    },
+    {
+     "h": "Vanities and the rest of the house",
+     "p": [
+      "Bathroom vanities, mudroom lockers and laundry cabinets can be painted in the same run to match. Where a kitchen has been remodeled with newer cabinets, we check whether doors are solid wood, veneer or thermofoil before recommending paint."
+     ]
+    }
+   ]
+  },
+  "carpentry": {
+   "lede": "Winchester's housing is old: 37% predates 1940 and 75% predates 1980. Even with about 86 freeze-thaw days a year, fewer than many inland towns, century-old trim, porches and sills need regular repair before painting.",
+   "meta": "Carpentry in Winchester, MA: matching prewar trim, porch columns and rails, sills, fascia, soffits and siding before the house is painted.",
+   "sections": [
+    {
+     "h": "Matching profiles that are no longer made",
+     "p": [
+      "Prewar houses here carry moldings, window caps, crown details and porch parts milled to profiles no lumberyard stocks today. When a section rots, replacing the whole run would erase the house's detail. Instead we cut out only what is decayed and fit new wood shaped to match, sometimes assembled from several stock moldings, sometimes reproduced to order. Each piece is back-primed before installation."
+     ]
+    },
+    {
+     "h": "Porches, columns and rails",
+     "p": [
+      "Porches take more weather than any other part of an old house. Column bases rot where they sit in water, railing bottoms decay where they meet the floor, and tongue-and-groove porch floors soften at their exposed ends. Freeze-thaw cycles, about 86 a winter, widen every open joint. We repair or replace these parts and build them to drain, then prime and paint everything new.",
+      "On houses from the 1950s, the common jobs are simpler: window sills, door casing bottoms, fascia behind gutters and garage trim near the ground."
+     ]
+    },
+    {
+     "h": "Decks and back stairs",
+     "p": [
+      "Back decks and stairs are repaired before cleaning and staining, with loose railings secured and damaged boards replaced. Every new piece of wood, on the deck or anywhere else on the house, is primed and painted or stained during the same visit so it never spends a winter exposed, and we leave you a note of what was replaced and where."
+     ]
+    }
+   ]
+  },
+  "power-washing": {
+   "lede": "Rain or snow falls on Winchester roughly 127 days in a typical year, close to 47 inches all told. Under mature trees and on old wood, that moisture turns into algae and mildew that need gentle cleaning before paint or stain.",
+   "meta": "Power washing in Winchester, MA: careful cleaning of old painted siding, porches, decks, walks and patios before painting or staining.",
+   "sections": [
+    {
+     "h": "Old trees, deep shade",
+     "p": [
+      "Established neighborhoods tend to have tall trees, and tall trees mean walls, roofs and decks that sit in shade for most of the day. With rain arriving about every third day, those surfaces dry slowly and grow algae and mildew. Porch ceilings, sunless back walls and fences under hedges usually look worst. On painted wood, the film of growth acts like a damp cloth pressed to the coating and speeds up peeling."
+     ]
+    },
+    {
+     "h": "Gentle washing for old paint",
+     "p": [
+      "On prewar houses, old paint layers may contain lead, and high pressure can strip loose paint and spread it across the yard. So we apply a mildewcide, give it time to work, flush it off with a soft stream and gather up whatever chips come loose. We are after clean paint, not bare wood; scraping is handled separately with proper containment.",
+      "Stone and brick walks, patios and driveways can take firmer cleaning, done evenly so they do not end up striped."
+     ]
+    },
+    {
+     "h": "A documented deck restoration",
+     "p": [
+      "Our closest photographed washing job is up in Chelmsford, some 15 miles northwest. In April 2024 we restored a back deck there, its stair run and railings included, and the photo set shows the grey, weathered boards before and the refinished surface after."
+     ]
+    }
+   ]
+  }
+ }
+}

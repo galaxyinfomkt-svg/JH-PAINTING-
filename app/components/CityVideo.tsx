@@ -38,7 +38,7 @@ export default function CityVideo({
   const schema = videoSchema(list)
 
   return (
-    <section className="cityvid" aria-labelledby="cityvid-h">
+    <section className="cityvid" aria-labelledby="cityvid-h" data-chrome>
       {schema ? (
         <script
           type="application/ld+json"

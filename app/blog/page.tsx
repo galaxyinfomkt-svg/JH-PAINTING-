@@ -469,7 +469,7 @@ export default function BlogPage() {
         </section>
 
         {/* CTA Section */}
-        <section className="cta-section">
+        <section className="cta-section" data-chrome>
           <div className="container">
             <div className="cta-content">
               <h2>Ready to Transform Your Space?</h2>
