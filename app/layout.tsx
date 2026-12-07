@@ -147,9 +147,11 @@ const schemaData = {
         // here: sameAs is an identity statement and should point at the
         // canonical profile, not at a share link.
         "https://www.yelp.com/biz/jh-painting-services-marlborough",
-        "https://www.thumbtack.com/ma/marlborough/exterior-painting/jh-painting-services-inc/service/335756687285510374"
-        // Angi, BBB, Nextdoor and Houzz stay out.
-        // Those four followed a guessable /{city}/{business-name} pattern with
+        "https://www.thumbtack.com/ma/marlborough/exterior-painting/jh-painting-services-inc/service/335756687285510374",
+        // Nextdoor confirmed by the owner's team on 2026-12-07.
+        "https://nextdoor.com/pages/jh-painting-services-inc-marlborough-ma/"
+        // Angi, BBB and Houzz stay out.
+        // Those followed a guessable /{city}/{business-name} pattern with
         // no evidence behind them. sameAs is how you tell Google that two
         // profiles are the same entity; pointing it at a URL that may 404
         // wastes the mechanism, and if the profile does not exist it asserts a

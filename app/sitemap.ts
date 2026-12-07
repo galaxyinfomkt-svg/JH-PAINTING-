@@ -138,18 +138,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 0.9,
     },
-    {
-      url: `${baseUrl}/llms.txt`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly',
-      priority: 0.3,
-    },
-    {
-      url: `${baseUrl}/llms-full.txt`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly',
-      priority: 0.3,
-    },
+    // llms.txt / llms-full.txt stay reachable for AI crawlers but are not
+    // HTML pages, so they are kept out of the sitemap
   ]
 
   // Blog posts

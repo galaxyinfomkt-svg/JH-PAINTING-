@@ -33,6 +33,17 @@ const nextConfig = {
   // Redirect old URLs to /massachusetts/[city]/[service] pattern
   async redirects() {
     return [
+      // Woonsocket is in Rhode Island: old /massachusetts/woonsocket URLs 404'd
+      {
+        source: '/massachusetts/woonsocket',
+        destination: '/massachusetts/woonsocket-ri',
+        permanent: true,
+      },
+      {
+        source: '/massachusetts/woonsocket/:service',
+        destination: '/massachusetts/woonsocket-ri/:service',
+        permanent: true,
+      },
       // ============================================
       // OLD SEO URLs -> NEW /massachusetts/[city] PATTERN
       // ============================================
