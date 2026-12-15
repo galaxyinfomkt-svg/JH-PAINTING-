@@ -7,6 +7,7 @@ import DeferredScripts from './components/DeferredScripts'
 import { Analytics } from '@vercel/analytics/next'
 import Script from 'next/script'
 import { CITY_COUNT } from './data/cities'
+import GoogleAnalytics from "./components/GoogleAnalytics";
 
 // Optimize font loading - 'optional' prevents font from being render-blocking
 // If font loads fast enough it's used, otherwise fallback is kept (no FOIT, no layout shift)
@@ -634,6 +635,7 @@ export default function RootLayout({
           interage, que e a que precisamos contar.
         */}
         <Analytics />
+      <GoogleAnalytics />
       </body>
     </html>
   )
