@@ -135,10 +135,10 @@ export default function BlogPage() {
           <div className="header-main">
             <Link href="/" className="logo">
               <Image
-                src="https://storage.googleapis.com/msgsndr/0Def8kzJShLPuKrPk5Jw/media/696002676eabe616df3310e2.png"
+                src="/logo-jh-header.png"
                 alt="JH Painting Services Logo"
-                width={160}
-                height={64}
+                width={200}
+                height={102}
                 priority
               />
             </Link>

@@ -115,13 +115,13 @@ export default function HomeHeader() {
                  Set quality=70 (PNGs survive 70 fine for a logo), and constrain
                  sizes to the actual rendered pixel max on mobile + desktop. */}
               <Image
-                src="https://storage.googleapis.com/msgsndr/0Def8kzJShLPuKrPk5Jw/media/696002676eabe616df3310e2.png"
+                src="/logo-jh-header.png"
                 alt="JH Painting Services Logo"
-                width={160}
-                height={64}
+                width={200}
+                height={102}
                 loading="eager"
                 quality={70}
-                sizes="(max-width: 768px) 120px, 160px"
+                sizes="(max-width: 768px) 160px, 200px"
               />
             </a>
 
