@@ -20,8 +20,9 @@ interface Props {
 // homeowner would actually consider - plus the region hub page itself.
 // Without it, the city pages were dead-end leaves with no horizontal links.
 export default function RelatedCities({ citySlug, cityName, serviceSlug, limit = 8 }: Props) {
+  // Towns outside every region (Sunderland, New Bedford, ...) still get their
+  // neighbour links; only the region hub link needs a region.
   const region = getRegionForCity(citySlug)
-  if (!region) return null
 
   const citiesBySlug = new Map<string, City>(cities.map(c => [c.slug, c]))
 
@@ -29,7 +30,8 @@ export default function RelatedCities({ citySlug, cityName, serviceSlug, limit =
   // see app/data/nearbyCities.ts for why. `limit` only applies to the
   // region-list fallback; the neighbour list is symmetric and uncapped.
   const near = nearbyCitySlugs(citySlug)
-  const siblings = (near.length ? near : region.citySlugs.filter(slug => slug !== citySlug).slice(0, limit))
+  const fallback = region ? region.citySlugs.filter(slug => slug !== citySlug).slice(0, limit) : []
+  const siblings = (near.length ? near : fallback)
     .map(slug => citiesBySlug.get(slug))
     .filter((c): c is City => Boolean(c))
 
@@ -55,12 +57,14 @@ export default function RelatedCities({ citySlug, cityName, serviceSlug, limit =
         </h2>
         <p style={{ color: '#6b7280', marginBottom: '1.5rem', fontSize: '0.9375rem' }}>
           The closest towns we also serve, nearest first.
-          <Link
-            href={`/regions/${region.slug}${serviceSlug ? `/${serviceSlug}` : ''}`}
-            style={{ marginLeft: '0.5rem', color: '#CC0000', fontWeight: 600 }}
-          >
-            See the full {region.name} service hub →
-          </Link>
+          {region && (
+            <Link
+              href={`/regions/${region.slug}${serviceSlug ? `/${serviceSlug}` : ''}`}
+              style={{ marginLeft: '0.5rem', color: '#CC0000', fontWeight: 600 }}
+            >
+              See the full {region.name} service hub →
+            </Link>
+          )}
         </p>
 
         <div
