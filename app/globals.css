@@ -754,29 +754,31 @@ body { padding-bottom: 72px; }
   transform: scale(1.02);
 }
 
+/* /logo-jh-header.png is the logo cropped to its artwork (the original file
+   had ~45% transparent padding), so these heights show it ~1.5x larger */
 .logo img {
-  height: 3.5rem;
+  height: 3rem;
   width: auto;
 }
 
 @media (max-width: 768px) {
   .logo img {
-    height: 2.5rem;
+    height: 2.6rem;
   }
 }
 
 @media (max-width: 480px) {
   .logo img {
-    height: 2.25rem;
+    height: 2.4rem;
   }
 }
 
 @media (min-width: 1024px) {
-  .logo img { height: 4rem; }
+  .logo img { height: 3.25rem; }
 }
 
 @media (min-width: 1280px) {
-  .logo img { height: 4.5rem; }
+  .logo img { height: 3.5rem; }
 }
 
 /* Text-based logo */
@@ -13069,6 +13071,13 @@ button.video-card-rs {
 .hv2-rating { margin: 1.4rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; font-size: .95rem; color: #fff; }
 .hv2-rating strong { color: #fff; }
 .hv2-rating span:last-child { flex-basis: 100%; color: #d1d5db; font-size: .9rem; }
+/* Hero layout supplied by the client (Dec 2026) */
+.hv2-h1-plain { max-width: 640px; }
+.hv2-h1 .hv2-h1-sub { font-size: .55em; line-height: 1.2; margin-top: .5rem; }
+.hv2-rating-gold { margin: 0 0 1.4rem; font-size: 1.15rem; }
+.hv2-rating-gold strong { color: #f5c451; font-weight: 600; }
+.hv2-btn-wide { justify-content: center; min-width: min(100%, 300px); }
+.hv2-hero-creds { margin: 1rem 0 0; color: #e5e7eb; font-size: .95rem; }
 .hv2-stars { display: inline-flex; gap: 2px; color: #FBBF24; }
 
 .hv2-svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }

@@ -27,9 +27,6 @@ const Shield = () => (
 const Trophy = () => (
   <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
 )
-const Leaf = () => (
-  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
-)
 const Pin = () => (
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
 )
@@ -101,26 +98,24 @@ export function HV2Hero() {
       <div className="hv2-hero-fade" />
       <div className="hv2-wrap hv2-hero-inner">
         <div className="hero-text">
-          <p className="hv2-eyebrow-light">Residential &amp; Commercial</p>
-          <h1 className="hv2-h1">
-            Professional <span>Painting Services</span> in Massachusetts
+          {/* Hero copy supplied by the client (Dec 2026) */}
+          <p className="hv2-eyebrow-light">JH Painting Services</p>
+          <h1 className="hv2-h1 hv2-h1-plain">
+            Exceptional Painting. Beautiful Homes. Lasting Results.
+            <span className="hv2-h1-sub">Painting Services in Massachusetts</span>
           </h1>
           <p className="hero-description-short hv2-lead">
-            Transform your home with quality painting, cabinet refinishing and carpentry work you can trust.
+            Trusted interior and exterior painters serving Marlborough, MetroWest and surrounding Massachusetts communities.
           </p>
-          <ul className="hv2-trust">
-            <li><Shield /><span>Licensed<br />&amp; Insured</span></li>
-            <li><Trophy /><span>5-Year<br />Warranty</span></li>
-            <li><Leaf /><span>EPA<br />Lead-Safe Certified</span></li>
-          </ul>
+          <p className="hv2-rating hv2-rating-gold">
+            <Stars /> <strong>5.0 Customer Rating · 40+ Reviews</strong>
+          </p>
           <div className="hv2-ctas">
-            <a href="tel:+15086908886" className="hv2-btn hv2-btn-red"><Phone /> (508) 690-8886</a>
-            <a href="#quote-form" className="hv2-btn hv2-btn-ghost"><Calendar /> Get a Free Estimate</a>
+            <a href="#quote-form" className="hv2-btn hv2-btn-red hv2-btn-wide">Get Your Free Estimate</a>
+            {/* Kept for leads: most homeowners in this market call instead of filling a form */}
+            <a href="tel:+15086908886" className="hv2-btn hv2-btn-ghost"><Phone /> (508) 690-8886</a>
           </div>
-          <p className="hv2-rating">
-            <Stars /> <strong>5.0 Rating | 40+ Reviews</strong>
-            <span>Trusted by homeowners across Massachusetts</span>
-          </p>
+          <p className="hv2-hero-creds">Licensed &amp; Insured · EPA Lead-Safe Certified</p>
         </div>
       </div>
     </section>

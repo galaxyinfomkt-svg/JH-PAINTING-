@@ -148,12 +148,12 @@ export default function Header({ cityName }: HeaderProps = {}) {
           <div className="header-main">
             <Link href="/" className="logo">
               <Image
-                src={BUSINESS.logo}
+                src="/logo-jh-header.png"
                 alt={`${BUSINESS.name} Logo`}
-                width={160}
-                height={64}
+                width={200}
+                height={102}
                 priority
-                sizes="160px"
+                sizes="200px"
               />
             </Link>
 
@@ -233,11 +233,11 @@ export default function Header({ cityName }: HeaderProps = {}) {
           <div className="mobile-menu-header">
             <Link href="/" onClick={closeMenu} className="logo">
               <Image
-                src={BUSINESS.logo}
+                src="/logo-jh-header.png"
                 alt={BUSINESS.name}
-                width={130}
-                height={52}
-                sizes="130px"
+                width={160}
+                height={82}
+                sizes="160px"
               />
             </Link>
             <button className="mobile-menu-close" onClick={closeMenu} aria-label="Close menu">
