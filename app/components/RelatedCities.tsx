@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { cities, normalizeCitySlug, type City } from '@/app/data/cities'
 import { getRegionForCity } from '@/app/data/regions'
+import { nearbyCitySlugs } from '@/app/data/nearbyCities'
 
 interface Props {
   /** Slug of the current city (without -ma suffix). */
@@ -24,11 +25,13 @@ export default function RelatedCities({ citySlug, cityName, serviceSlug, limit =
 
   const citiesBySlug = new Map<string, City>(cities.map(c => [c.slug, c]))
 
-  const siblings = region.citySlugs
-    .filter(slug => slug !== citySlug)
+  // Nearest real neighbours (symmetric), not the first N of the region list:
+  // see app/data/nearbyCities.ts for why. `limit` only applies to the
+  // region-list fallback; the neighbour list is symmetric and uncapped.
+  const near = nearbyCitySlugs(citySlug)
+  const siblings = (near.length ? near : region.citySlugs.filter(slug => slug !== citySlug).slice(0, limit))
     .map(slug => citiesBySlug.get(slug))
     .filter((c): c is City => Boolean(c))
-    .slice(0, limit)
 
   if (siblings.length === 0) return null
 
@@ -48,10 +51,10 @@ export default function RelatedCities({ citySlug, cityName, serviceSlug, limit =
           id="related-cities-heading"
           style={{ fontSize: '1.75rem', fontWeight: 700, marginBottom: '0.5rem', color: '#0a0e27' }}
         >
-          Painters in Other {region.name} Communities
+          Painters in Towns Near {cityName}
         </h2>
         <p style={{ color: '#6b7280', marginBottom: '1.5rem', fontSize: '0.9375rem' }}>
-          We also serve homeowners near {cityName} across the {region.name} region.
+          The closest towns we also serve, nearest first.
           <Link
             href={`/regions/${region.slug}${serviceSlug ? `/${serviceSlug}` : ''}`}
             style={{ marginLeft: '0.5rem', color: '#CC0000', fontWeight: 600 }}

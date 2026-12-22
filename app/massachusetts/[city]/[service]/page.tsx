@@ -53,6 +53,7 @@ import { galleryFor } from '@/app/data/projects'
 import { pageCopy } from '@/app/data/pageCopy'
 import PageCopyBlock from '@/app/components/PageCopyBlock'
 import RelatedCities from '@/app/components/RelatedCities'
+import ServiceGuides from '@/app/components/ServiceGuides'
 import { BUSINESS, VIDEOS, FORM_IDS, STATS } from '@/lib/constants'
 import LazyHeroForm from '@/app/components/LazyHeroForm'
 import CapacityNotice from '@/app/components/CapacityNotice'
@@ -647,6 +648,7 @@ export default async function CityServicePage({ params }: Props) {
           </div>
         </section>
 
+        <ServiceGuides service={serviceSlug} seed={citySlug} />
         <RelatedCities citySlug={citySlug} cityName={city.name} serviceSlug={serviceSlug} />
       </main>
 
