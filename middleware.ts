@@ -270,6 +270,6 @@ export const config = {
      * por invocacao. O projeto ja faz 32.425 invocacoes por dia; nao ha
      * motivo para a propria medicao aumentar essa conta.
      */
-    '/((?!api|_next/static|_next/image|_vercel|favicon.ico|robots.txt|sitemap.xml).*)',
+    '/((?!api|_next/static|_next/image|_vercel|favicon.ico|robots.txt|sitemap.xml|sitemap-index.xml|sitemaps/).*)',
   ],
 }

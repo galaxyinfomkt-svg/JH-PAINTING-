@@ -33,7 +33,10 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ['/api/'],
       },
     ],
-    sitemap: 'https://jhpaintingservices.com/sitemap.xml',
+    sitemap: [
+      'https://jhpaintingservices.com/sitemap.xml',
+      'https://jhpaintingservices.com/sitemap-index.xml',
+    ],
     host: 'https://jhpaintingservices.com',
   }
 }
